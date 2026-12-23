@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pesca Certa: previsão de pesca grátis</title>
+  <meta name="description" content="Veja o melhor dia e horário pra pescar perto de você. Baixe grátis o Pesca Certa no iPhone ou no Android.">
+  <meta name="theme-color" content="#0B3C5D">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://felipenunes04.github.io/pescacerta/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Pesca Certa">
+  <meta property="og:title" content="Pesca Certa: previsão de pesca grátis">
+  <meta property="og:description" content="Veja o melhor dia e horário pra pescar perto de você. Baixe grátis no iPhone ou no Android.">
+  <meta property="og:url" content="https://felipenunes04.github.io/pescacerta/">
+  <meta property="og:image" content="https://felipenunes04.github.io/pescacerta/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://felipenunes04.github.io/pescacerta/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ícone do Pesca Certa e o texto: previsão de pesca grátis, para iPhone e Android">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6760917467">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    :root {
+      --primary: #0B3C5D;
+      --primary-dark: #072A42;
+      --accent: #F2A900;
+      --text: #FFFFFF;
+      --muted: #C9D4DB; /* 7.6:1 on --primary */
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--primary-dark); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      /* margin:auto on main centers it, and it can still scroll when taller than the screen */
+      padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.45;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%) fixed;
+    }
+    main {
+      width: 100%;
+      max-width: 400px;
+      margin: auto;
+      text-align: center;
+    }
+    .icon {
+      display: block;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      font-size: 30px;
+      line-height: 1.15;
+      margin: 16px 0 6px;
+      font-weight: 800;
+    }
+    .lead {
+      font-size: 19px;
+      margin: 0 0 4px;
+    }
+    .free {
+      display: inline-block;
+      margin: 8px 0 0;
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--accent);
+    }
+    .status {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      /* room for two lines so the buttons don't jump when the text changes */
+      min-height: 2.9em;
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .status:empty { min-height: 0; margin: 12px 0 0; }
+    .stores {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .store {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 64px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      text-align: left;
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--text);
+      border: 2px solid var(--text);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .store svg { width: 28px; height: 28px; flex: none; }
+    .store span { display: flex; flex-direction: column; line-height: 1.2; }
+    .store strong { font-size: 19px; font-weight: 800; }
+    .store small { font-size: 15px; font-weight: 600; }
+    .store.recommended { background: var(--accent); border-color: var(--accent); }
+    .store:active { filter: brightness(0.92); }
+    @media (hover: hover) {
+      .store:hover { filter: brightness(0.94); }
+    }
+    .store:focus { outline: none; }
+    .store:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .store.recommended:focus-visible { outline-color: var(--text); }
+    .note {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 20px 0 0;
+    }
+    .note strong { color: var(--text); }
+    @media (max-width: 340px) {
+      body { padding-left: 14px; padding-right: 14px; }
+      h1 { font-size: 26px; }
+      .lead { font-size: 17px; }
+      .store { padding: 10px 14px; gap: 12px; }
+      .store strong { font-size: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+    .links { margin: 28px 0 0; font-size: 14px; }
+    .links a { color: rgba(255, 255, 255, 0.78); padding: 12px 6px; display: inline-block; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="icon" src="apple-touch-icon.png" alt="" width="104" height="104">
+    <h1>Pesca Certa</h1>
+    <p class="lead">Veja o melhor dia e horário pra pescar perto de você.</p>
+    <p class="free">Grátis</p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="stores" id="stores">
+      <a class="store" id="ios" href="https://apps.apple.com/br/app/id6760917467">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.65-.39 6.58 1.1 8.73.73 1.05 1.6 2.23 2.73 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.29-.88-2.3-3.48zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+        <span><strong>Tenho iPhone</strong><small>Baixar na App Store</small></span>
+      </a>
+      <a class="store" id="android" href="https://play.google.com/store/apps/details?id=br.com.pescacerta.android">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.7-9.7L3.6 2.3zm10.8 8.6 2.7-2.7L5.3 1.5c-.4-.2-.8-.3-1.1-.2l10.2 9.6zm0 2.2L4.2 22.7c.3.1.7 0 1.1-.2l11.8-6.7-2.7-2.7zm6.6-2.1-3-1.7-3 3 3 3 3-1.7c.8-.5.8-1.9 0-2.6z"/></svg>
+        <span><strong>Tenho Android</strong><small>Baixar no Google Play</small></span>
+      </a>
+    </div>
+    <p class="note" id="note">Toque no botão do seu celular. Ou procure <strong>“Pesca Certa”</strong> na App Store ou no Google Play.</p>
+    <p class="links"><a href="/privacy/">Privacidade</a> · <a href="/support/">Suporte</a></p>
+  </main>
+  <script>
+    (function () {
+      var KEY = 'pc_store_opened';
+      var status = document.getElementById('status');
+      var ios = document.getElementById('ios');
+      var android = document.getElementById('android');
+      var timers = [];
+
+      // Which store fits this device: 'ios', 'android' or null (computer, unknown).
+      function detect(ua, platform, maxTouchPoints, uaDataPlatform) {
+        if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+        // iPadOS asks for the desktop site and says "Macintosh"; only the touch screen gives it away.
+        if ((platform === 'MacIntel' || /Macintosh/i.test(ua)) && maxTouchPoints > 1) return 'ios';
+        if (/Android/i.test(ua) || uaDataPlatform === 'Android') return 'android';
+        return null;
+      }
+
+      // Keep the campaign from the shared link (utm_*) for the Play Store install referrer.
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var referrer = [];
+        params.forEach(function (value, key) {
+          if (/^utm_[a-z]+$/.test(key)) referrer.push(key + '=' + encodeURIComponent(value));
+        });
+        if (!params.has('utm_source')) referrer.push('utm_source=compartilhamento');
+        android.href += '&referrer=' + encodeURIComponent(referrer.join('&'));
+      } catch (e) { /* very old browser: the plain link still works */ }
+
+      var uaData = navigator.userAgentData;
+      var store = detect(navigator.userAgent || '', navigator.platform || '',
+        navigator.maxTouchPoints || 0, uaData && uaData.platform);
+      if (!store) { // computer: show both buttons, no redirect
+        document.getElementById('note').innerHTML =
+          'Está no computador? Abra este link no celular, ou procure <strong>“Pesca Certa”</strong> na loja do celular.';
+        return;
+      }
+
+      var target = store === 'ios' ? ios : android;
+      target.classList.add('recommended');
+      target.parentNode.insertBefore(target, target.parentNode.firstChild);
+      document.getElementById('note').innerHTML =
+        'É o outro celular? Use o botão de baixo. Se a loja pedir, toque em <strong>' +
+        (store === 'ios' ? 'Obter' : 'Instalar') + '</strong>.';
+
+      function alreadyOpened() {
+        try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+      }
+      function showManual() {
+        status.textContent = 'Toque no botão amarelo para baixar.';
+      }
+
+      // Came back from the store (Back button), or "?manual" for the owner: no redirect.
+      // The "#loja" mark covers browsers without sessionStorage.
+      var manual = /[?&#](manual|loja)\b/.test(window.location.search + window.location.hash);
+      if (alreadyOpened() || manual) { showManual(); return; }
+
+      status.textContent = 'Abrindo a loja…';
+      timers.push(setTimeout(function () {
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+        try { history.replaceState(null, '', '#loja'); } catch (e) {}
+        window.location.href = target.href;
+      }, 400));
+      // Still on the page after a while: the app's browser blocked the store.
+      timers.push(setTimeout(function () {
+        status.textContent = 'A loja não abriu? Toque no botão amarelo.';
+      }, 2500));
+
+      // Leaving (store opened) cancels pending timers; coming back from the back/forward
+      // cache never redirects again.
+      window.addEventListener('pagehide', function () {
+        timers.forEach(clearTimeout);
+      });
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted || alreadyOpened()) showManual();
+      });
+
+    })();
+  </script>
+</body>
+</html>
