@@ -1,0 +1,54 @@
+name: Atualizar previsão por cidade
+
+on:
+  schedule:
+    # 08:30 UTC = 05:30 horário de Brasília (15 min após o cron da API)
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: previsao-cidades
+  cancel-in-progress: false
+
+jobs:
+  gerar-paginas:
+    runs-on: ubuntu-latest
+    env:
+      PREVISAO_API_URL: ${{ vars.PREVISAO_API_URL || secrets.PREVISAO_API_URL }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate API URL configuration
+        run: |
+          if [ -z "${PREVISAO_API_URL:-}" ]; then
+            echo "::error::Defina a variável (ou secret) PREVISAO_API_URL no repositório (ex.: https://<api>/public/previsao-cidades.json)."
+            exit 1
+          fi
+
+      - name: Generate city forecast pages
+        run: python3 tools/gerar-previsao-cidades.py --url "$PREVISAO_API_URL"
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- pescacerta/previsao sitemap.xml
+          if [ -f robots.txt ]; then
+            git add robots.txt
+          fi
+          if git diff --cached --quiet; then
+            echo "Sem alterações nas páginas de cidades."
+            exit 0
+          fi
+          git commit -m "chore: atualizar previsão por cidade"
+          git pull --rebase
+          git push
